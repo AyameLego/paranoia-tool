@@ -22,9 +22,9 @@ button{cursor:pointer;touch-action:manipulation}
 #top nav{display:flex;flex:1;gap:6px;min-width:300px;max-width:560px}
 #top nav button{flex:1;min-height:52px;background:var(--pan2);border:1px solid var(--line);line-height:1.25;padding:4px}
 #top nav small{display:block}#top nav .on{background:var(--deep);border-color:var(--red)}#top nav .on small{color:#ffe2da}
-.undo{margin-left:auto}
+.tools,.mb:only-of-type{margin-left:auto}
 main{max-width:1240px;margin:0 auto;padding:14px 16px;display:grid;gap:14px}main>*{min-width:0}
-.todo{background:var(--amb);color:#201000;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 14px;font-weight:700}.todo b{border-right:2px solid #201000;padding-right:14px}.todo span{flex:1 1 240px}
+.todo .btn{background:#201000;color:#fff3e0;border-color:#201000}.todo{align-items:center;background:var(--amb);color:#201000;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 14px;font-weight:700}.todo b{border-right:2px solid #201000;padding-right:14px}.todo span{flex:1 1 240px}
 .panel{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--deep);padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
 .panel>*{min-width:0}
 .cols{columns:340px 3;column-gap:14px}.cols>*{break-inside:avoid;margin-bottom:14px}.cols>.wide{column-span:all;margin-top:14px}
@@ -82,6 +82,13 @@ dialog{width:min(720px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh
 .m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:2px solid var(--deep);background:var(--pan2)}.m-body{padding:14px 16px 18px;overflow-y:auto;display:grid;gap:12px;align-content:start}.m-body>*{min-width:0}.tt{font-size:1.3rem;margin:0}.dots{color:var(--red);letter-spacing:.2em}.gl dt{color:var(--amb);font-weight:700;margin-top:10px}.gl dt small{margin-left:.8em}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:20;background:#fff3ec;color:#1c0f0c;font-weight:700;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);border-left:6px solid var(--red)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.next{border:4px solid var(--red);background:#1d0f0d;padding:16px 18px;display:grid;gap:12px;scroll-margin-top:84px}.next>*{min-width:0}.next header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.next header p{color:var(--dim)}.nt{font-size:1.5rem;line-height:1.4;margin:0;color:var(--ink)}.nt:focus{outline:none}
+.say{background:#fff3ec;color:#1c0f0c;padding:14px 18px}.say b{color:#8f1c11;font-size:.9rem}.say p{font-size:1.25rem;line-height:1.85;font-weight:700;max-width:44em}.doit{border-left:4px solid var(--amb);padding-left:14px}.doit b{color:var(--amb);font-size:.9rem}.doit p{max-width:52em}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}.qa dt{color:var(--amb);font-weight:700}@media(max-width:600px){.qa{grid-template-columns:1fr;gap:2px}.qa dd{margin-bottom:8px}.say p{font-size:1.12rem}.next{padding:12px}}
+.next .nav{border-top:1px solid var(--line);padding-top:12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline}.hint{border-color:var(--amb)}
+.book{max-width:860px;width:100%;margin:0 auto;padding:20px 22px;gap:14px;line-height:1.85}.book h2{font-size:1.5rem}.book h3{font-size:1.12rem;margin-top:12px}.book .dash,.book .num{display:grid;gap:8px}
+.play{display:grid;gap:0;border-top:1px solid var(--line)}.play>div{display:grid;grid-template-columns:9em 1fr 13em;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}.play b{color:var(--amb)}.play .gmline b{color:var(--red)}@media(max-width:700px){.play>div{grid-template-columns:1fr}.play small::before{content:"→ "}}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--pan2);color:var(--amb)}.choose.one{grid-template-columns:1fr}.choose.one .btn{text-align:left;padding:14px 18px}
 </style>
 </head>
 <body>
@@ -426,6 +433,8 @@ const TUTORIAL = [
   ['画面は3つ','GM画面は進行役だけ、プレイヤー画面は本人だけ、共通画面は全員が見ます。プレイヤー画面は開く前に必ず「幕」が出るので、本人に渡してから開いてください。']
 ];
 const HELP = {
+  lost:{n:'まず何をすればいいか分からない', gm:['「進行」を開くと「次の一手」が出ています。','「声に出して読む」の文を読み、ボタンを押し、「できた。次へ」。これを繰り返すだけです。','遊び方そのものが分からないときは、上の「説明書」の2章「遊んでいる様子」を読んでください。'],
+        pl:['自分の画面では「あなたの秘密」と「あなたの担当」だけ読めば始められます。','あとは、GMに聞かれたら「〜したいです」と答えるだけです。','上の「説明書」の5章に、何も思いつかないときの動き方があります。']},
   roll:{n:'判定で迷った', gm:['失敗しても面白くないなら、振らずに成功にします。','振るなら「判定」を開き、行動を選び、難易度は「標準」にします。','どの技能か分からないときは、出てきた提案のままで大丈夫です。','結果の一文を読み上げたら「で、どうする？」と聞きます。'],
         pl:['やりたいことをそのまま言葉で書くか、一覧から近いものを選びます。','使う技能は自動で決まります。変えたければ押して変えられます。','難易度はGMに聞きます。返事がなければ「標準」のままで振ります。']},
   leak:{n:'秘密がバレた', gm:['ゲームは続きます。やり直しは不要です。','「コンピューターには、まだ知られていないようです」と言えば場が保てます。','画面を見られた事故なら、キャラの編集で秘密を引き直せます。'],
@@ -450,6 +459,85 @@ const SAMPLE = [
   {name:'ホホエミ', sector:'JOY', player:'プレイヤー4', duties:['happy','hygiene'], sk:[12,8,5,5,6,12], ac:9, pw:10,
    spec:[['wetware','薬物療法',16],['management','靴舐め',16],['hardware','車両運転',1]], mutant:1, society:6, mission:1,
    quirk:'悪い知らせを、満面の笑みで伝える', eq:[['レーザー銃',0,true,2,3,5],['元気の出る錠剤',2],['モップ',1]]}
+];
+/* ========== はじめての人向け：台本と説明書（すべて書き下ろし） ==========
+   t:見出し say:そのまま読む文 do:GMがすること btn:[ボタン名, 動作, a, b] per:全員分のボタン give:[品名, 補正] pub:共通画面にも出す */
+const SCRIPT = [
+  {min:15, steps:[
+    {t:'役を決める', do:'この端末を持っている人がGM（進行役）です。ほかの人に、下の見本から1人ずつ選んでもらいます。名前を押すと「プレイヤー名」の欄に、遊ぶ人の名前を書けます。人数より役が多いときは、編集画面のいちばん下で消せます（3人まで減らせます）。足りないときは「キャラ」で足します。', per:['edit', '']},
+    {t:'どんな遊びかをみんなに読む', say:'これから『パラノイア』を遊びます。舞台は地下都市。みなさんは、都市を支配するコンピューターに仕える「トラブルシューター」、つまり問題の片付け係です。全員が、仲間に知られたら困る秘密を持っています。仲良く任務をこなすふりをしながら、疑い、ごまかし、言い訳してください。死んでも次の体が届くので、失敗は気にしなくて大丈夫。勝ち負けより、面白いほうを選んでください。'},
+    {t:'約束を一つ決める', say:'途中で嫌なことがあったら「ストップ」と言ってください。理由は聞かずに、その場面を飛ばします。役どうしは疑い合っても、遊んでいる本人どうしは仲良くいきましょう。'},
+    {t:'任務の呼び出しを読む', say:'ビーッ、ビーッ。市民、任務です。ただちに説明室へ集合してください。遅刻は反逆です。', do:'警報の音は、恥ずかしがらずに口で言います。ここで照れると全員が照れます。', pub:'任務です。ただちに説明室へ集合してください。遅刻は反逆です。'},
+    {t:'一人ずつ名乗ってもらう', say:'集合した順に、名前と担当を一言で教えてください。どうやって急いで来たかも、ひとことどうぞ。', do:'左の人から順に聞きます。どんな答えでも「なるほど」と受け入れます。全員が話したら次へ。担当は下の一覧にあります。', list:'duty'}]},
+  {min:10, steps:[
+    {t:'秘密を一人ずつ読んでもらう', say:'今から一人ずつ、自分の秘密を読んでもらいます。ほかの人は画面を見ないでください。', do:'名前を押すと幕が出るので、端末を本人に渡します。読み終わったら「幕を閉じる」を押して返してもらいます。いちばん上の「GM」を押すと、この台本に戻れます。', per:['openpc', '']},
+    {t:'秘密は気楽に、と伝える', say:'秘密の任務は、できたら得、できなくても平気です。分からないことがあれば、あとで小声で聞いてください。では、何事もなかった顔に戻りましょう。'}]},
+  {min:5, steps:[
+    {t:'上司になりきって任務を伝える', say:'諸君、よく来た。私は上司のオグリだ。食堂の自動販売機「ノドカ3号」が、持ち場から消えた。見つけて、無傷で、この部屋へ連れ戻すこと。なお、機械が自分で歩くことはない。歩いていたら、見なかったことにしたまえ。', do:'偉そうに、ゆっくり読みます。'},
+    {t:'質問を受ける', say:'質問はあるかね？　質問があるということは、説明を聞いていなかったということだが。', do:'聞かれたら、こう答えます。', qa:[['どこにいる？', '「食堂の奥で見た者がいる」'], ['どうやって運ぶ？', '「それを考えるのが君たちの仕事だ」'], ['それ以外の全部', '「その情報は、君の権限では教えられない」']]},
+    {t:'リーダーに復唱してもらう', say:'では、チームリーダー。任務の内容を、間違えずに言ってみたまえ。', do:'少しでも違ったら、ほかの人に「今のは正しかったかね？」と聞きます。これが疑い合いの練習です。'}]},
+  {min:5, steps:[
+    {t:'欲しい物を聞く', say:'支給窓口だ。欲しい物を一人一つずつ言いなさい。あるとは言っていない。', do:'頼まれた物に近い、少し惜しい物を口で渡します。思いつかなければ「品切れだ。代わりにこれを」とモップを渡します。', qa:[['ロープがほしい', '手のひらほどの長さのロープ'], ['地図がほしい', '「機密」の判で全部つぶれた地図'], ['武器がほしい', 'もう持っているので、書類だけ増える']]},
+    {t:'台車を渡す', say:'これが自動販売機を運ぶ台車だ。車輪は3つ。4つ目は申請中である。', do:'誰か一人に渡します。名前を押すと、その人の装備に入ります。', give:['車輪が3つの台車', 2]}]},
+  {min:5, steps:[
+    {t:'怪しい発明品を渡す', say:'研究部門へようこそ！　新発明「台車用ブースター」を試してください。赤いボタンは押さないで。赤くないボタンはありません。', do:'誰か一人に渡します。', give:['台車用ブースター（試作品）', 4]},
+    {t:'念を押す', say:'使ったら感想を書いて提出してください。使わなかった場合は、理由を3枚以上で。', do:'GMだけの決まり：使うと目標値が4上がります。ただし、使って失敗したら爆発して、本人が「負傷」です（「キャラ」の傷の状態で選びます）。このことは黙っていてかまいません。'}]},
+  {min:35, steps:[
+    {t:'場所その1：食堂の入口', say:'食堂の入口です。床に黄色い線があり、警備員が立っています。「ここから先は黄の市民だけだ。君たちは赤だな？」奥から、ガコン、と缶の落ちる音がしました。どうしますか？', do:'「どうしますか？」のあとは、黙って待ちます。10秒でも大丈夫。誰かが何か言ったら次へ。'},
+    {t:'はじめての判定をする', do:'案を言った人の名前を押します。やりたいことを書いて、難しさは「標準」のまま振ります。振り終わったら、上の「台本に戻る」で帰ってこられます。', per:['rollas', ''], ok:'警備員は通してくれます。', ng:'通れますが、警備員が「あとで報告する」とメモを取ります。その人の反逆ポイントを1増やします。'},
+    {t:'コンピューターに口を出させる', do:'ボタンを押して、出てきた文を読み上げます。そのあと「さあ、どうしますか？」と聞きます。答えに正解はありません。', btn:['通達を出す', 'notice']},
+    {t:'場所その2：食堂の奥', say:'食堂の奥に、自動販売機「ノドカ3号」がいました。足が生えています。まわりで清掃ボットたちが、輪になって話を聞いています。自販機が言いました。「もう蹴られるのは嫌です。私は帰りません」どうしますか？', do:'自販機は丁寧で頑固です。望みは「もう蹴らないと約束してほしい」だけ。'},
+    {t:'自販機を台車に載せる', do:'説得、だます、力ずく、どれでもかまいません。やる人の名前を押して判定します。台車やブースターを使うときは「使う装備」で選びます。', per:['rollas', ''], ok:'自販機は台車に載ります。', ng:'清掃ボットが怒り、その人が「混乱」になります。2回失敗したら、自販機が「疲れたので載ります」と自分で載ります。'},
+    {t:'疑いの種をまく', say:'帰ろうとしたとき、自販機がぽつりと言いました。「でも、私に逃げ方を教えてくれたのは、この中の誰かです」', do:'全員の顔を順番に見て、黙ります。犯人は決まっていません。告発したい人が出たら「告発を開く」。出なければ、そのまま次へ。', btn:['告発を開く', 'goto', 'treason']},
+    {t:'場所その3：封鎖される坂道', say:'帰り道です。放送が流れます。「この通路は5分後に封鎖します。残った者は壁の一部とします」目の前は急な坂。台車の車輪は3つ。どうしますか？', do:'読み終わったらボタンを押します。共通画面で5分が減っていきます。', btn:['5分のタイマーを始める', 'timerset', '5', '通路が封鎖されるまで']},
+    {t:'全員に出番を作る', do:'一人ずつ「あなたは何をしますか？」と聞き、名前を押して判定します。押す人も、見張る人も、さぼる人もいてかまいません。', per:['rollas', ''], ok:'一人でも成功すれば脱出できます。', ng:'全員失敗したら、いちばん怪しい人が閉じ込められます。「キャラ」で「クローン死亡」を押すと、次の体がすぐ届きます。'},
+    {t:'脱出する', say:'扉が閉まる直前、みなさんは転がり出ました。自販機は、たぶん無傷です。さあ、説明室へ報告に戻りましょう。', btn:['タイマーを消す', 'toff']}]},
+  {min:15, steps:[
+    {t:'一人ずつ報告させる', say:'おかえり、諸君。一人ずつ、自分がどれだけ役に立ったか報告したまえ。そのあとで、失敗が誰のせいかも聞こう。', do:'左の人から順に聞きます。話が食い違ったら「どちらが嘘かね？」と聞くだけで盛り上がります。'},
+    {t:'最後の告発を受ける', say:'最後の機会だ。反逆者を知っている者は、今ここで名乗り出なさい。', do:'告発が出たら「告発を開く」で書いて、有罪・嘘・却下から面白いものを選びます。', btn:['告発を開く', 'goto', 'treason']},
+    {t:'オチを読む', say:'ところで諸君。今届いた連絡によると、自動販売機は最初から行方不明ではなかった。つまり君たちは、存在しない任務に、勝手に出かけたことになる。……だが、コンピューターは寛大だ。'},
+    {t:'一番を決める', say:'では、いちばんの功労者を、せーので指さしてください。次に、いちばんの反逆者を。せーの。', do:'点をつけたければ「キャラ」で褒賞ポイントと反逆ポイントを足します。', btn:['キャラを開く', 'goto', 'chars']},
+    {t:'秘密を見せ合って終わる', say:'これでおしまいです。最後に、自分の秘密と、本当は何をたくらんでいたのかを教えてください。', do:'ここがいちばん楽しい時間です。急がず、ゆっくりどうぞ。お疲れさまでした。'}]}
+];
+
+/* 説明書。プレイヤーが先に読んでも、任務のネタバレや見本キャラの秘密が出ないように書く */
+const MANUAL = [
+  {n:'どんな遊び？', h:`<p class="bigtext2">集まった人たちが<b>声で話しながら、即興でお話を作る遊び</b>です。コマも盤もいりません。</p>
+    <ul class="dash"><li>一人が<b>GM（進行役）</b>。場面を説明して、登場人物を演じます。</li><li>残りの3〜6人が<b>プレイヤー</b>。自分の役になって「こうしたい」と言います。</li><li>うまくいくか分からないことは、サイコロで決めます。</li></ul>
+    <h3>お話の中身</h3><p>舞台は、コンピューターに支配された地下都市。みなさんは任務を受けて出かけます。ところが全員が、仲間にばれたら処刑される秘密を持っています。協力するふりをしながら、疑い、ごまかし、言い訳する。その様子を笑う遊びです。</p>
+    <h3>このツールの役目</h3><p>数字の計算、秘密の管理、次にやることの案内です。<b>お話そのものは、みなさんの口で進みます。</b>画面を見つめる遊びではないので、困ったとき以外は顔を見て話してください。</p>`},
+  {n:'遊んでいる様子', h:`<p>文字にするとこんな感じです。小さな字は、そのときツールでしていることや、ひとこと解説です。</p>
+    <div class="play">${[
+      ['GM', 'みなさんの前に、鍵のかかった扉があります。『関係者以外立入禁止』と書いてあります。どうしますか？', '台本を読んだだけ'],
+      ['ゴマ役の人', 'えーと……私、関係者ですって顔で開けます。', '言ったことがそのまま行動になる'],
+      ['GM', 'いいですね。ではサイコロを振ってみましょう。', '「判定」でゴマを選び「堂々と居直る」'],
+      ['ゴマ役の人', '11以下で成功……14！　失敗です。', '「サイコロを振る」を押す'],
+      ['GM', '扉が大声で言いました。『あなたは関係者ではありません！』しかもコンピューターが見ています。', '結果の文を見て、話をふくらませる'],
+      ['コンピューター（GMの声）', '市民ゴマ、なぜ扉をだまそうとしたのですか？', ''],
+      ['ゴマ役の人', 'ち、違います！　ツララに言われてやりました！', '言い訳は自由'],
+      ['ツララ役の人', 'ええっ、言ってない！　むしろ止めました。証人もいます。ね、ポンプ？', ''],
+      ['ポンプ役の人', '……私は、何も見ていません。', '味方をしなくてもいい'],
+      ['ツララ役の人', 'じゃあゴマを告発します。扉への詐欺罪で！', '「告発」に書く'],
+      ['GM', '面白いので有罪。ゴマに反逆ポイント3点です。', '「有罪」を押すと点が動く']
+    ].map(([w, s, n]) => `<div class="${w.startsWith('GM') || w.startsWith('コン') ? 'gmline' : ''}"><b>${w}</b><p>「${s}」</p>${n ? `<small>${n}</small>` : ''}</div>`).join('')}</div>
+    <p>ずっとこの繰り返しです。<b>GMが場面を言う → 誰かが何かする → 結果で困る → 人のせいにする。</b>上手な演技はいりません。</p>`},
+  {n:'始める前に', h:`<ol class="num"><li><b>人を集める。</b>GM1人と、プレイヤー3〜6人。最初は4人がちょうどよいです。</li><li><b>時間を取る。</b>最初の任務は1時間半が目安です。慣れないうちは2時間あると安心です。</li><li><b>端末を1台用意する。</b>パソコンかタブレットがおすすめ。GMの手元に置きます。</li><li><b>GMを決める。</b>この端末を持ってきた人がやるのが自然です。台本があるので、読むだけで始められます。</li><li><b>秘密の見せ方を決める。</b>端末を順番に回すか、一人ずつのスマホに送るか、どちらかです。迷ったら回すほうが簡単です。</li></ol>
+    <h3>離れて遊ぶとき</h3><p>通話しながらでも遊べます。GMが「キャラ」の「スマホに渡す」で、一人ずつに個別で送ってください。共通画面は画面共有で見せます。このとき、GM画面を映さないよう気をつけてください。</p>
+    <h3>ルールブックは必要？</h3><p>最初の任務は、このツールだけで試せるように作ってあります。気に入って続けるなら『パラノイア【トラブルシューターズ】』の本を手に入れてください。世界の細かい設定や、正式な決まりはそちらにあります。</p>`},
+  {n:'GMになった人へ', h:`<p class="bigtext2">やることは一つ。<b>GM画面の「次の一手」を、上から順にやるだけ</b>です。</p>
+    <ol class="num"><li>GM画面を開くと、赤い枠の「次の一手」が出ています。</li><li>「声に出して読む」と書かれた文を、そのまま読みます。</li><li>ボタンがあれば押します。</li><li>「できた。次へ」を押します。最後までこれだけで終わります。</li></ol>
+    <h3>予定外のことを言われたら</h3><p>必ず言われます。そのときは次の三つから選びます。</p><ul class="dash"><li><b>「いいですね、できました」</b>　失敗しても面白くないとき。</li><li><b>「振ってみましょう」</b>　失敗したら面白いとき。</li><li><b>「それは誰の許可ですか？」</b>　何も思いつかないとき。</li></ul>
+    <h3>覚えておくと楽なこと</h3><ul class="dash"><li>間違えても、だいたいコンピューターのせいにできます。</li><li>止まったら、右下の「困った」。読めるせりふが出ます。</li><li>押し間違えたら、右上の「ひとつ戻す」。</li><li>途中で時間が来たら、最後の「デブリーフィング」へ飛んでかまいません。</li></ul>`},
+  {n:'プレイヤーの人へ', h:`<p class="bigtext2">準備はいりません。<b>覚えるルールもありません。</b></p>
+    <ol class="num"><li>画面が回ってきたら、<b>「あなたの秘密」と「あなたの担当」だけ</b>読みます。ほかは読まなくて大丈夫です。</li><li>読んだら「幕を閉じる」を押して、GMに返します。</li><li>あとは会話です。GMに「どうしますか？」と聞かれたら、<b>「〜したいです」</b>と言います。</li></ol>
+    <h3>何も思いつかないときは、この四つ</h3><ul class="dash"><li><b>担当の仕事をする。</b>「衛生担当官として、その靴の汚れが気になります」</li><li><b>誰かを褒める。</b>「さすがリーダー。その案、お先にどうぞ」</li><li><b>誰かを疑う。</b>「今、目をそらしましたよね？」</li><li><b>自分の秘密の任務を、こっそり進める。</b>GMに小声で伝えます。</li></ul>
+    <h3>気にしなくていいこと</h3><ul class="dash"><li>死ぬこと。体は6つあり、次がすぐ届きます。むしろ見せ場です。</li><li>失敗すること。成功ばかりのパラノイアは、たぶん退屈です。</li><li>秘密がばれること。「それは罠です」と言い張るところからが本番です。</li></ul>`},
+  {n:'早見表', h:`<p>GMが使う「こうなったら、ここ」の一覧です。</p><table><thead><tr><th>こうなったら</th><th>ここを押す</th></tr></thead><tbody>${[
+      ['次に何をするか分からない', 'GM →「進行」→ 次の一手'], ['誰かが何かやりたがっている', '「判定」→ 名前 → やりたいことを書く → 振る'], ['話が止まった', '「進行」→ 通達を出す'], ['もっと事件がほしい', '「ランダム表」→ トラブルの種'],
+      ['誰かが怪しいことをした', '「キャラ」→ 反逆ポイントの＋'], ['誰かが面白いことをした', '「キャラ」→ 横車ポイントの＋'], ['「あいつが反逆者です！」と言われた', '「告発」→ 告発を書く → 有罪・嘘・却下'], ['けがをした', '「キャラ」→ 傷の状態'], ['死んだ', '「キャラ」→ クローン死亡'],
+      ['秘密を読ませたい', '「キャラ」→ 本人の画面を開く'], ['全員に見せたい', 'いちばん上の「共通」'], ['押し間違えた', '右上の「ひとつ戻す」']
+    ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+    <h3>点数は三つだけ</h3><dl class="gl"><dt>反逆ポイント</dt><dd>疑われている点数。20点で反逆者として処刑の対象です。</dd><dt>褒賞ポイント</dt><dd>褒められた点数。反逆ポイントを打ち消します。</dd><dt>横車ポイント</dt><dd>面白いことをした人へのごほうび。サイコロを有利・不利にできます。</dd></dl>`}
 ];
 /* ========== 2. 道具 ========== */
 const $ = (q, r=document) => r.querySelector(q);
@@ -478,7 +566,7 @@ const opts = (list, cur) => list.map(([v, n]) => `<option value="${esc(v)}" ${St
 /* ========== 3. 状態と保存 ========== */
 const KEY = 'paranoia-troubleshooters-v1', PKEY = KEY + ':phone';
 const HOUSE = {pvStart:10, dead:20, watch:true, reroll:true, rerollCost:3, w1:-2, w2:-4, w3:-8};
-const COMMON_ONLY = location.hash === '#common';
+const COMMON_ONLY = location.hash === '#common', GUIDE_ONLY = location.hash === '#guide';
 let PHONE = false;
 
 function newChar(o={}){
@@ -495,7 +583,7 @@ function sampleChars(){
 }
 function freshState(){
   return {v:1, chars:sampleChars(), scene:0, checks:{}, mission:{t:MISSIONS[0][0], d:MISSIONS[0][1]}, notice:null, recent:[],
-    timer:null, log:[], reports:[], watch:4, house:{...HOUSE}, pin:'', seen:false, tab:'gm', table:null, phoneId:null};
+    timer:null, log:[], reports:[], watch:4, house:{...HOUSE}, pin:'', seen:false, tab:'gm', table:null, phoneId:null, script:true, step:0, hint:true};
 }
 /* 読み込んだデータは、知っている項目だけを正しい型で拾う（壊れたファイル対策） */
 const str = (v, d='', n=600) => typeof v === 'string' ? v.slice(0, n) : d;
@@ -531,6 +619,8 @@ function normState(x){
     house:{pvStart:num(h.pvStart, 10, 0, 99), dead:num(h.dead, 20, 1, 99), watch:h.watch !== false, reroll:h.reroll !== false, rerollCost:num(h.rerollCost, 3, 0, 20), w1:num(h.w1, -2, -20, 0), w2:num(h.w2, -4, -20, 0), w3:num(h.w3, -8, -20, 0)},
     timer:t && typeof t === 'object' ? {label:str(t.label, '', 100), total:num(t.total, 60000, 0, 36e6), left:num(t.left, 0, 0, 36e6), end:t.end ? num(t.end, 0, 0, 9e15) : null} : null,
     table:x.table && Object.hasOwn(TABLES, x.table.k) ? {k:x.table.k, i:num(x.table.i, 0, 0, TABLES[x.table.k].items.length - 1)} : null};
+  s.script = typeof x.script === 'boolean' ? x.script : s.mission.t === MISSIONS[0][0];
+  s.step = num(x.step, 0, 0, SCRIPT[s.scene].steps.length - 1); s.hint = x.hint !== false;
   for (const k in (x.checks || {})) if (/^\d-\d$/.test(k) && x.checks[k]) s.checks[k] = true;
   s.log = arr(x.log).slice(0, 500).filter(l => l && typeof l === 'object').map(l => ({id:idv(l.id), at:num(l.at, 0, 0, 9e15), k:str(l.k, 'info', 12), text:str(l.text, '', 800), vis:l.vis === 'all' || l.vis === 'gm' ? l.vis : Array.isArray(l.vis) ? l.vis.map(idv) : 'gm', roll:normRoll(l.roll)}));
   s.reports = arr(x.reports).slice(0, 100).filter(r => r && typeof r === 'object').map(r => ({id:idv(r.id), by:idv(r.by), to:idv(r.to), what:str(r.what, '', 300), pts:num(r.pts, 3, 0, 99), note:str(r.note, '', 300), st:['wait','guilty','no','false'].includes(r.st) ? r.st : 'wait', given:num(r.given, 0, 0, 99)}));
@@ -540,7 +630,7 @@ function normState(x){
 let S, saveError = '';
 const storeKey = () => PHONE ? PKEY : KEY;
 function save(){
-  if (COMMON_ONLY) return;
+  if (COMMON_ONLY || GUIDE_ONLY) return;
   try { localStorage.setItem(storeKey(), JSON.stringify(S)); saveError = ''; }
   catch (e) { saveError = 'この端末では自動保存ができません。「設定」から書き出して保存してください。'; }
 }
@@ -704,7 +794,7 @@ function readCode(t){
   return x;
 }
 /* ========== 7. 画面の部品 ========== */
-const ui = {gmOpen:false, reveal:false, chooser:false, pid:null, sub:'scene', secret:false, modal:[], draft:null, rep:null, filter:'all', hit:{}, tlabel:'', said:'', pinErr:''};
+const ui = {gmOpen:false, reveal:false, chooser:false, pid:null, sub:'scene', secret:false, modal:[], draft:null, rep:null, filter:'all', hit:{}, manual:null, tlabel:'', said:'', pinErr:''};
 const cbadge = c => `<span class="clr" style="--c:${CLEAR[c.clear].c}">${CLEAR[c.clear].n}（${CLEAR[c.clear].k}）</span>`;
 const pips = c => `<span class="pips" role="img" aria-label="残りクローン${c.left}体">${'■'.repeat(Math.min(c.left, 10))}<i>${'□'.repeat(Math.max(0, 6 - c.left))}</i></span>`;
 const hhmm = t => { const d = new Date(t); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -727,6 +817,7 @@ function todo(who, v){
     const tr = S.chars.find(c => c.tp >= S.house.dead && !isOut(c));
     if (tr) return `${esc(tr.name)}の反逆ポイントが${tr.tp}点です。反逆者として処刑するか、言い訳を聞くか決めてください。`;
     if (S.timer && timerLeft(S.timer) <= 0) return 'タイマーが切れました。何が起きるかを伝えて、タイマーを消してください。';
+    if (S.script) return `台本 ${S.step + 1}／${SCRIPT[S.scene].steps.length}：${SCRIPT[S.scene].steps[S.step].t}`;
     return SCENES[S.scene].gm[0];
   }
   if (who === 'player') {
@@ -739,7 +830,7 @@ function todo(who, v){
   }
   return v.timer && timerLeft(v.timer) > 0 ? '残り時間に注意して、任務を進めてください。' : SCENES[v.scene].pub;
 }
-const todoBar = t => `<p class="todo"><b>今あなたがやること</b><span>${t}</span></p>`;
+const todoBar = (t, b='') => `<div class="todo"><b>今あなたがやること</b><span>${t}</span>${b}</div>`;
 
 /* ---------- 判定パネル（GM画面・プレイヤー画面で共用） ---------- */
 function draftFor(cid){ if (!ui.draft || ui.draft.cid !== cid) ui.draft = newDraft(cid); return ui.draft; }
@@ -801,20 +892,20 @@ const dmgForm = e => e.roll.applied ? '<p class="dim">この攻撃の傷は、�
 const SUBS = [['scene','進行'],['chars','キャラ'],['roll','判定'],['treason','告発'],['table','ランダム表'],['log','記録'],['set','設定']];
 function gmView(){
   const wait = S.reports.filter(r => r.st === 'wait').length;
-  return `${todoBar(todo('gm'))}
+  return `${todoBar(todo('gm'), ui.sub === 'scene' ? '' : btn(S.script ? '台本に戻る' : '進行に戻る', 'sub', 'scene'))}
   <div class="strip">${S.chars.map(c => `<button type="button" class="${isOut(c) ? 'out' : ''}" data-act="goto" data-a="chars" data-b="${c.id}"><b>${esc(c.name)}</b>${cbadge(c)}<span>反逆 <b class="${c.tp >= S.house.dead ? 'hot' : ''}">${c.tp}</b></span><span>横車 <b>${c.pv}</b></span><span>クローン <b>${c.left}</b></span><span class="${c.wound ? 'hot' : ''}">${isOut(c) ? '全滅' : WOUNDS[c.wound].n}</span></button>`).join('')}</div>
   <nav class="subs" aria-label="GM画面の項目">${SUBS.map(([k, n]) => `<button type="button" class="${ui.sub === k ? 'on' : ''}" ${ui.sub === k ? 'aria-current="page"' : ''} data-act="sub" data-a="${k}">${n}${k === 'treason' && wait ? `<em>${wait}</em>` : ''}</button>`).join('')}</nav>
   ${{scene:gmScene, chars:gmChars, roll:gmRoll, treason:gmTreason, table:gmTable, log:gmLog, set:gmSet}[ui.sub]()}`;
 }
 function gmScene(){
   const s = SCENES[S.scene], t = S.timer;
-  return `<div class="cols"><section class="panel"><h2>進行ガイド</h2>
+  return `${S.script ? scriptPanel() : ''}<div class="cols"><section class="panel"><h2>進行ガイド</h2>
     <ol class="steps">${SCENES.map((x, i) => `<li class="${i === S.scene ? 'now' : i < S.scene ? 'done' : ''}"><button type="button" data-act="scene" data-a="${i}" ${i === S.scene ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${x.n}<small>${x.e}</small></span>${i === S.scene ? '<em>今ここ</em>' : ''}</button></li>`).join('')}</ol></section>
-  <section class="panel"><h2>${S.scene + 1}. ${s.n}</h2>
+  ${S.script ? '' : `<section class="panel"><h2>${S.scene + 1}. ${s.n}</h2>
     <h3>GMがやること</h3><ul class="dash">${s.gm.map(x => `<li>${g(x)}</li>`).join('')}</ul>
     <h3>プレイヤーがやること</h3><ul class="dash">${s.pl.map(x => `<li>${g(x)}</li>`).join('')}</ul>
     <h3>済んだら印をつける</h3>${s.ck.map((x, i) => `<label class="chk"><input type="checkbox" data-ch="check" data-a="${S.scene}-${i}" ${S.checks[`${S.scene}-${i}`] ? 'checked' : ''}><span>${x}</span></label>`).join('')}
-    <div class="row">${S.scene ? btn('前の場面へ', 'scene', S.scene - 1) : ''}${S.scene < 6 ? btn(`次へ：${SCENES[S.scene + 1].n}`, 'scene', S.scene + 1, 'pri') : btn('記録を見て振り返る', 'sub', 'log', 'pri')}</div></section>
+    <div class="row">${S.scene ? btn('前の場面へ', 'scene', S.scene - 1) : ''}${S.scene < 6 ? btn(`次へ：${SCENES[S.scene + 1].n}`, 'scene', S.scene + 1, 'pri') : btn('記録を見て振り返る', 'sub', 'log', 'pri')}</div>${btn('はじめての台本を使う', 'scripton')}</section>`}
   <section class="panel"><h2>コンピューターの通達</h2>
     <p class="dim">困ったら押すだけ。矛盾した命令が${term('コンピューター')}の名で共通画面に出ます。</p>
     ${S.notice ? `<blockquote>${esc(S.notice.text)}</blockquote>` : '<p class="dim">まだ何も出していません。</p>'}
@@ -828,6 +919,23 @@ function gmScene(){
     <label class="fld">任務の名前<input type="text" data-in="m|t" value="${esc(S.mission.t)}" maxlength="80"></label>
     <label class="fld">内容<textarea rows="3" data-in="m|d" maxlength="800">${esc(S.mission.d)}</textarea></label>
     ${btn('別の任務の案を出す', 'mission')}</section></div>`;
+}
+function scriptPanel(){
+  const sc = SCRIPT[S.scene], x = sc.steps[S.step], last = S.step === sc.steps.length - 1, end = last && S.scene === 6, al = S.chars.filter(c => !isOut(c));
+  return `<section class="next" aria-live="polite"><header><h2>次の一手</h2><p>${S.scene + 1}. ${SCENES[S.scene].n}（${SCENES[S.scene].e}・目安${sc.min}分）　${S.step + 1}／${sc.steps.length}</p></header>
+    <h3 class="nt">${x.t}</h3>
+    ${x.say ? `<div class="say"><b>声に出して読む</b><p>${x.say}</p></div>` : ''}
+    ${x.do ? `<div class="doit"><b>すること</b><p>${x.do}</p></div>` : ''}
+    ${x.qa ? `<dl class="qa">${x.qa.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}
+    ${x.list === 'duty' ? `<ul class="dash">${al.map(c => `<li><b>${esc(c.name)}</b>：${c.duties.map(d => DUTIES[d].n).join('、') || '担当なし'}</li>`).join('')}</ul>` : ''}
+    ${x.per ? `<div class="row">${al.map(c => btn(`${esc(c.name)}<small>${esc(c.player) || 'プレイヤー名なし'}</small>`, x.per[0], c.id)).join('')}</div>` : ''}
+    ${x.give ? `<div class="row">${al.map(c => btn(`${esc(c.name)}に渡す${c.equip.some(e => e.n === x.give[0]) ? '<small>渡しました</small>' : ''}`, 'give', c.id)).join('')}</div>` : ''}
+    ${x.ok ? `<dl class="qa"><dt>成功したら</dt><dd>${x.ok}</dd><dt>失敗したら</dt><dd>${x.ng}</dd></dl>` : ''}
+    ${x.btn ? `<div class="row">${btn(x.btn[0], x.btn[1], x.btn[2] || '', 'big', x.btn[3] || '')}</div>${x.btn[1] === 'notice' && S.notice ? `<div class="say"><b>声に出して読む</b><p>${esc(S.notice.text)}</p></div>` : ''}` : ''}
+    ${x.pub ? `<div class="row">${btn('共通画面にも出す', 'pubsay', '', 'big')}</div>` : ''}
+    <div class="row nav">${S.scene || S.step ? btn('ひとつ前の手へ', 'stepback') : ''}${end ? btn('おしまい。記録を見る', 'sub', 'log', 'big pri') : btn(last ? `できた。次の場面「${SCENES[S.scene + 1].n}」へ` : 'できた。次へ', 'stepnext', '', 'big pri')}</div>
+    <details><summary>この場面の流れを先に見る</summary><ol class="num">${sc.steps.map((q, i) => `<li>${i === S.step ? `<b>${q.t}（今ここ）</b>` : q.t}</li>`).join('')}</ol></details>
+    <div class="row">${btn('台本を使わない', 'scriptoff')}${btn('説明書を読む', 'manual', 3)}</div></section>`;
 }
 function gmChars(){
   return `<div class="row bar">${S.chars.length < 6 ? btn('キャラクターを追加', 'addchar') : ''}${btn('担当を配り直す', 'deal')}${btn('全員に横車 ＋3', 'pvall', '', '', 3)}</div>
@@ -886,7 +994,7 @@ function gmSet(){
     ${h.reroll ? step('振り直しに使う点数', h.rerollCost, 'house', 'rerollCost', 1, '振り直しの点数') : ''}</section>
   <section class="panel"><h2>新しく始める</h2><p class="dim">キャラはそのままに、点数・傷・クローン・記録だけを最初に戻します。</p>${btn('次のセッションの準備をする', 'newsession')}
     <p class="dim">すべて消して、見本の4人に戻します。</p>${btn('最初の状態に戻す', 'reset', '', 'danger')}</section>
-  <section class="panel"><h2>案内</h2><div class="row">${btn('遊び方をもう一度見る', 'tutorial')}${btn('用語集', 'glosslist')}</div><p class="dim">これは非公式の支援ツールです。遊ぶにはルールブック『パラノイア【トラブルシューターズ】』が別に必要です。</p></section></div>`;
+  <section class="panel"><h2>案内</h2><div class="row">${btn('説明書', 'manual', 0, 'pri')}${btn('3分で読む遊び方', 'tutorial')}${btn('用語集', 'glosslist')}</div><p class="dim">これは非公式の支援ツールです。遊ぶにはルールブック『パラノイア【トラブルシューターズ】』が別に必要です。</p></section></div>`;
 }
 
 /* ---------- プレイヤー画面 ---------- */
@@ -902,6 +1010,7 @@ function playerScreen(v){
   const c = v.me, wait = v.reports.filter(r => r.st === 'wait').length;
   return `<div class="whose" style="--c:${CLEAR[c.clear].c}"><p><small>今見ているのは</small><b>${esc(c.name)}</b><small>の画面${c.player ? `（${esc(c.player)}）` : ''}</small></p>${PHONE ? '' : btn('幕を閉じる', 'cover', '', 'pri')}</div>
   ${todoBar(todo('player', v))}
+  ${S.hint && !isOut(c) ? `<section class="next hint"><h3 class="nt">はじめての人は、この3つだけ</h3><ol class="num"><li>下の<b>「あなたの秘密」</b>を開いて読む。声には出さないでください。</li><li><b>「あなたの担当」</b>を読む。困ったらこの仕事をします。</li><li>${PHONE ? '読んだら顔を上げて、' : '「幕を閉じる」を押して端末をGMに返し、'}あとは<b>「〜したいです」</b>と口で言う。</li></ol><div class="row">${btn('秘密の場所へ', 'tosecret', '', 'pri')}${btn('もっと詳しく', 'manual', 4)}${btn('この案内を消す', 'hintoff')}</div></section>` : ''}
   ${isOut(c) ? '<p class="alert big"><b class="blink">残りクローン 0体</b> この市民の物語は終わりました。</p>' : ''}
   <div class="cols"><section class="panel main"><h2>やってみる（${term('判定')}）</h2>${isOut(c) ? '<p>もう判定はできません。GMの手伝いをお願いされるかもしれません。</p>' : rollPanel(draftFor(c.id), false)}</section>
   <section class="panel"><h2>${esc(code(c))}</h2><p>${term('セキュリティクリアランス', '階級')}：${cbadge(c)}</p>
@@ -910,7 +1019,7 @@ function playerScreen(v){
     ${c.cp || PHONE ? (PHONE ? step(term('褒賞ポイント'), c.cp, 'cp', c.id, 1, '褒賞ポイント') : `<div class="stat"><span>${term('褒賞ポイント')}</span><b>${c.cp}</b></div>`) : ''}
     ${step(term('横車ポイント'), c.pv, 'pv', c.id, 1, '横車ポイント')}
     ${PHONE ? `<label class="fld">傷の状態<select data-ch="wound" data-a="${c.id}">${opts(WOUNDS.map((w, i) => [i, w.n]), c.wound)}</select></label>${isOut(c) ? '' : btn('クローン死亡', 'death', c.id, 'danger')}` : `<div class="stat"><span>傷</span><b>${WOUNDS[c.wound].n}</b><small>${WOUNDS[c.wound].d}</small></div>`}</section>
-  <section class="panel sec"><h2>あなたの秘密</h2>${ui.secret ? `<dl><dt>${term('ミュータント能力')}</dt><dd>${esc(c.sMutant) || 'なし'}</dd><dt>${term('秘密結社')}</dt><dd>${esc(c.sSociety) || 'なし'}</dd><dt>${term('秘密の任務')}</dt><dd>${esc(c.sMission) || 'なし'}</dd></dl>${btn('秘密を隠す', 'secret')}` : `<p class="dim">周りに人がいないか確かめてから開いてください。</p>${btn('秘密を読む', 'secret', '', 'big')}`}</section>
+  <section class="panel sec" id="mysec"><h2>あなたの秘密</h2>${ui.secret ? `<dl><dt>${term('ミュータント能力')}</dt><dd>${esc(c.sMutant) || 'なし'}</dd><dt>${term('秘密結社')}</dt><dd>${esc(c.sSociety) || 'なし'}</dd><dt>${term('秘密の任務')}</dt><dd>${esc(c.sMission) || 'なし'}</dd></dl>${btn('秘密を隠す', 'secret')}` : `<p class="dim">周りに人がいないか確かめてから開いてください。</p>${btn('秘密を読む', 'secret', '', 'big')}`}</section>
   <section class="panel"><h2>あなたの担当</h2>${c.duties.length ? c.duties.map(d => `<p><b class="duty">${DUTIES[d].n}</b><br>${DUTIES[d].d}</p>`).join('') : '<p class="dim">今は担当がありません。人の仕事に口を出す好機です。</p>'}${c.quirk ? `<h3>癖</h3><p>${esc(c.quirk)}</p>` : ''}</section>
   <section class="panel"><h2>${term('告発', '告発する')}</h2><p class="dim">仲間の怪しい行動をコンピューターに報告できます。</p>${btn('告発を書く', 'report', c.id, 'big')}${wait ? `<p>${wait}件がGMの裁きを待っています。</p>` : ''}</section>
   <section class="panel"><h2>能力と装備</h2><dl class="nums">${SK_KEYS.map(k => `<dt>${SKILLS[k].n}<small>${SKILLS[k].e}</small></dt><dd>${c.skills[k]}</dd>`).join('')}<dt>アクセス<small>顔の広さ</small></dt><dd>${c.access}</dd><dt>パワー<small>不思議な力</small></dt><dd>${c.power}</dd></dl>
@@ -934,6 +1043,16 @@ function commonScreen(v){
   <section class="panel"><h2>できごと</h2>${logList(v.log)}</section></div>`;
 }
 
+/* ---------- 説明書 ---------- */
+function manualView(){
+  const i = clamp(ui.manual, 0, MANUAL.length - 1), web = /^https?:$/.test(location.protocol);
+  return `<nav class="subs" aria-label="説明書の章">${MANUAL.map((m, k) => `<button type="button" class="${k === i ? 'on' : ''}" ${k === i ? 'aria-current="page"' : ''} data-act="manual" data-a="${k}">${k + 1}. ${m.n}</button>`).join('')}</nav>
+  <article class="panel book"><h2>${i + 1}. ${MANUAL[i].n}</h2>${MANUAL[i].h}
+    ${i === 3 && !GUIDE_ONLY && !PHONE ? btn('この端末でGMを始める', 'begin', 'gm', 'big pri') : ''}
+    <div class="row nav">${i ? btn('前の章へ', 'manual', i - 1) : ''}${i < MANUAL.length - 1 ? btn(`次の章：${MANUAL[i + 1].n}`, 'manual', i + 1, 'pri big') : ''}${GUIDE_ONLY ? '' : btn('説明書を閉じる', 'manualoff')}</div></article>
+  ${web && !PHONE && !GUIDE_ONLY ? `<section class="panel book"><h2>遊ぶ前に、友だちに送る</h2><p>この説明書だけが開くリンクです。任務のネタバレや、役の秘密は出ません。</p><label class="fld">リンク<input type="text" readonly id="codebox" value="${esc(location.href.split('#')[0])}#guide"></label>${btn('リンクをコピーする', 'copy', 'guide')}</section>` : ''}`;
+}
+
 /* ---------- 入口の関所 ---------- */
 const pinGate = (to, text) => `<section class="panel gate"><h2>GMの鍵</h2><p>${text}</p><label class="fld">4桁の番号<input type="password" inputmode="numeric" maxlength="4" data-in="ui|pin" value="" autocomplete="off" data-enter="unlock" id="pin"></label>${ui.pinErr ? `<p class="alert">${ui.pinErr}</p>` : ''}
   <div class="row">${btn('開く', 'unlock', to, 'big pri')}${btn('番号を忘れた', 'forgot', to)}${btn('共通画面へ戻る', 'tab', 'common')}</div></section>`;
@@ -942,13 +1061,20 @@ const gmGate = () => S.pin ? pinGate('gm', 'GM画面には全員の秘密が出�
 /* ========== 8. 重ねて出す窓 ========== */
 const field = (label, key, val, max=60, ph='') => `<label class="fld">${label}<input type="text" data-in="${esc(key)}" value="${esc(val)}" maxlength="${max}" placeholder="${esc(ph)}"></label>`;
 const MODALS = {
+  start(){ return ['はじめまして、市民', `<p class="bigtext2">『パラノイア』を遊ぶための道具です。あなたはどれですか？</p><div class="choose one">
+    ${btn('<b>どんな遊びか、まず知りたい</b><small>一度も見たことがない人はこれ。遊んでいる様子から読めます</small>', 'begin', 'read', 'big pri')}
+    ${btn('<b>今から進行役（GM）をやる</b><small>台本が出ます。上から順に読むだけで始められます</small>', 'begin', 'gm', 'big')}
+    ${btn('<b>プレイヤーとして遊ぶ</b><small>あなたの準備はほとんどありません</small>', 'begin', 'player', 'big')}</div>
+    <p class="dim">あとからでも、上の「説明書」でいつでも読めます。</p>`]; },
+  asplayer(){ return ['プレイヤーの人へ', `<p class="bigtext2">あなたの画面は、GM（進行役）が用意します。</p><ul class="dash"><li><b>端末を回して遊ぶとき</b>：順番が来るまで待っていてください。</li><li><b>自分のスマホで遊ぶとき</b>：GMから届いたリンクを開きます。長い文字（コード）が届いたら、下のボタンから貼ってください。</li></ul>
+    <div class="row">${btn('待つ間に説明書を読む', 'manual', 4, 'pri')}${btn('GMからコードをもらった', 'code')}${btn('戻る', 'close')}</div>`]; },
   tutorial(m){ const [t, d] = TUTORIAL[m.i]; return [`遊び方 ${m.i + 1}／${TUTORIAL.length}`, `<h3 class="tt">${t}</h3><p class="bigtext2">${g(d)}</p><p class="dots" aria-hidden="true">${TUTORIAL.map((_, i) => i === m.i ? '●' : '○').join(' ')}</p>
     <div class="row">${m.i ? btn('戻る', 'tut', m.i - 1) : ''}${m.i < TUTORIAL.length - 1 ? btn('次へ', 'tut', m.i + 1, 'pri') : btn('始める', 'close', '', 'pri')}</div>${m.i === 0 ? `<div class="row">${btn('読まずに始める', 'close')}${btn('GMからコードをもらった', 'code')}</div>` : ''}`]; },
   gloss(m){ const x = GLOSS[m.key] || ['', '']; return [m.key, `<p class="bigtext2"><b>${x[0]}</b></p><p>${x[1]}</p><div class="row">${btn('用語集を見る', 'glosslist')}${btn('閉じる', 'close', '', 'pri')}</div>`]; },
   glosslist(){ return ['用語集', `<p class="dim">覚えなくて大丈夫です。気になったときに見てください。</p><dl class="gl">${Object.entries(GLOSS).map(([k, [a, b]]) => `<dt>${k}<small>${a}</small></dt><dd>${b}</dd>`).join('')}</dl>`]; },
-  help(m){ const who = isGm() ? 'gm' : 'pl', h = m.key && HELP[m.key]; if (!h) return ['困った', `<p>どれに近いですか？</p><div class="choose">${Object.entries(HELP).map(([k, x]) => btn(x.n, 'help', k, 'big')).join('')}</div><div class="row">${btn('遊び方', 'tutorial')}${btn('用語集', 'glosslist')}</div>`];
+  help(m){ const who = isGm() ? 'gm' : 'pl', h = m.key && HELP[m.key]; if (!h) return ['困った', `<p>どれに近いですか？</p><div class="choose">${Object.entries(HELP).map(([k, x]) => btn(x.n, 'help', k, 'big')).join('')}</div><div class="row">${btn('説明書', 'manual', isGm() ? 3 : 4)}${btn('3分で読む遊び方', 'tutorial')}${btn('用語集', 'glosslist')}</div>`];
     return [h.n, `<ol class="num">${h[who].map(x => `<li>${x}</li>`).join('')}</ol>${m.key === 'words' ? `${ui.said ? `<blockquote>${ui.said}</blockquote>` : ''}${btn('せりふを出す', 'say', who, 'big pri')}` : ''}
-    <div class="row">${who === 'gm' ? {roll:btn('判定を開く', 'goto', 'roll', 'pri'), dead:btn('キャラ画面を開く', 'goto', 'chars', 'pri'), leak:btn('キャラ画面を開く', 'goto', 'chars', 'pri'), words:btn('通達を出す', 'notice'), quiet:btn('トラブルの種を引く', 'draw', 'trouble', 'pri')}[m.key] : ''}${btn('ほかの困りごと', 'help')}</div>`]; },
+    <div class="row">${who === 'gm' ? {lost:btn('次の一手を見る', 'goto', 'scene', 'pri'), roll:btn('判定を開く', 'goto', 'roll', 'pri'), dead:btn('キャラ画面を開く', 'goto', 'chars', 'pri'), leak:btn('キャラ画面を開く', 'goto', 'chars', 'pri'), words:btn('通達を出す', 'notice'), quiet:btn('トラブルの種を引く', 'draw', 'trouble', 'pri')}[m.key] : ''}${btn('ほかの困りごと', 'help')}</div>`]; },
   edit(m){ const c = char(m.id), k = x => `c|${c.id}|${x}`; return [`${c.name}を編集`, `<div class="two">${field('名前', k('name'), c.name, 20)}${field('プレイヤー名', k('player'), c.player, 20)}</div>
     <div class="two">${field('出身区画（英字3文字）', k('sector'), c.sector, 3)}<label class="fld"><span>${term('セキュリティクリアランス', '階級')}</span><select data-ch="clear" data-a="${c.id}">${opts(CLEAR.map((x, i) => [i, `${x.n}（${x.k}）`]), c.clear)}</select></label></div>
     ${step('残りクローン数', c.left, 'num', `${c.id}|left`, 1, '残りクローン')}${step('今のクローン番号', c.cloneNo, 'num', `${c.id}|cloneNo`, 1, 'クローン番号')}
@@ -1005,7 +1131,8 @@ function render(){
   const f = document.activeElement, key = fkey(f), sel = f && f.selectionStart != null && /^(text|textarea)$/.test(f.type) ? [f.selectionStart, f.selectionEnd] : null;
   const tab = COMMON_ONLY ? 'common' : PHONE ? 'player' : S.tab;
   let html, viewer = null;
-  if (tab === 'gm') html = ui.gmOpen ? gmView() : gmGate();
+  if (GUIDE_ONLY || ui.manual != null) html = manualView();
+  else if (tab === 'gm') html = ui.gmOpen ? gmView() : gmGate();
   else if (tab === 'common') html = commonScreen(commonView());
   else {
     const id = PHONE ? S.phoneId : ui.pid;
@@ -1014,10 +1141,11 @@ function render(){
     else { viewer = id; html = playerScreen(playerView(id)); }
   }
   const main = $('#view'); main.innerHTML = (saveError ? `<p class="alert">${saveError}</p>` : '') + html;
-  main.dataset.tab = tab;
+  main.dataset.tab = GUIDE_ONLY || ui.manual != null ? 'manual' : tab;
   if (tab !== 'gm') guard(main, viewer);
-  $('#top').innerHTML = COMMON_ONLY ? '' : PHONE ? '<p class="brand">トラブルシューターズ支援端末</p>' : `<p class="brand">トラブルシューターズ支援端末</p><nav aria-label="画面の切り替え">${[['gm', 'GM', '進行役だけ'], ['player', 'プレイヤー', '本人だけ'], ['common', '共通', '全員']].map(([k, n, d]) => `<button type="button" class="${tab === k ? 'on' : ''}" ${tab === k ? 'aria-current="page"' : ''} data-act="tab" data-a="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</nav>${isGm() ? btn('ひとつ戻す', 'undo', '', 'undo') : ''}`;
-  $('#sos').hidden = COMMON_ONLY;
+  const mb = btn('説明書', 'manual', isGm() ? 3 : PHONE ? 4 : 0, 'mb');
+  $('#top').innerHTML = COMMON_ONLY ? '' : GUIDE_ONLY ? '<p class="brand">パラノイア はじめての説明書</p>' : PHONE ? `<p class="brand">トラブルシューターズ支援端末</p>${mb}` : `<p class="brand">トラブルシューターズ支援端末</p><nav aria-label="画面の切り替え">${[['gm', 'GM', '進行役だけ'], ['player', 'プレイヤー', '本人だけ'], ['common', '共通', '全員']].map(([k, n, d]) => `<button type="button" class="${tab === k ? 'on' : ''}" ${tab === k ? 'aria-current="page"' : ''} data-act="tab" data-a="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</nav><div class="row tools">${mb}${isGm() ? btn('ひとつ戻す', 'undo') : ''}</div>`;
+  $('#sos').hidden = COMMON_ONLY || GUIDE_ONLY;
   drawModal(); tick();
   if (key) { const n = $$(key).find(x => x.closest('dialog') || !$('#modal').open); if (n && n !== document.activeElement) { n.focus({preventScroll:true}); if (sel && n.setSelectionRange) try { n.setSelectionRange(...sel); } catch (_) {} } }
 }
@@ -1037,9 +1165,9 @@ const two = a => a.split('|');
 const eqOf = a => { const [c, e] = two(a); return char(c).equip.find(x => x.id === e); };
 const ask = (t, d, ok, fn, danger=false) => open('confirm', {t, d, ok, fn, danger});
 const setNotice = t => { S.notice = {text:t, at:Date.now()}; addLog('notice', t); };
-function go(tab){ $('#toast').hidden = true; ui.gmOpen = false; ui.reveal = false; ui.secret = false; ui.chooser = false; ui.draft = null; ui.rep = null; ui.modal = []; ui.pinErr = ''; ui.pin = ''; clearInterval(spin); clearTimeout(spinEnd); S.tab = tab; save(); render(); scrollTo(0, 0); }
+function go(tab){ $('#toast').hidden = true; ui.manual = null; ui.gmOpen = false; ui.reveal = false; ui.secret = false; ui.chooser = false; ui.draft = null; ui.rep = null; ui.modal = []; ui.pinErr = ''; ui.pin = ''; clearInterval(spin); clearTimeout(spinEnd); S.tab = tab; save(); render(); scrollTo(0, 0); }
 const A = {
-  tab(a){ const was = isGm(); if (a === S.tab && a !== 'player') return scrollTo({top:0}); const pid = ui.pid; go(a); if (a === 'player') { ui.chooser = was || !S.pin; if (was) ui.pid = null; else ui.pid = pid; render(); } },
+  tab(a){ if (ui.manual != null) { ui.manual = null; if (a === S.tab && a !== 'player') { render(); return scrollTo(0, 0); } } const was = isGm(); if (a === S.tab && a !== 'player') return scrollTo({top:0}); const pid = ui.pid; go(a); if (a === 'player') { ui.chooser = was || !S.pin; if (was) ui.pid = null; else ui.pid = pid; render(); } },
   unlock(to){ if (S.pin && ui.pin !== S.pin) { ui.pinErr = '番号が違います。'; ui.pin = ''; return render(); } ui.pinErr = ''; ui.pin = ''; if (to === 'gm') ui.gmOpen = true; else ui.chooser = true; render(); },
   forgot(to){ ask('番号を忘れましたか？', '鍵を外して開けます。その代わり、鍵が外されたことが全員の記録に残ります。', '鍵を外す', () => { S.pin = ''; addLog('eye', 'GM画面の鍵が、番号なしで外されました。'); save(); ui.modal = []; ui.pinErr = ''; if (to === 'gm') ui.gmOpen = true; else ui.chooser = true; render(); }); },
   choosepc(a){ ui.pid = a; ui.reveal = false; ui.chooser = false; ui.secret = false; ui.draft = null; render(); scrollTo(0, 0); },
@@ -1048,21 +1176,33 @@ const A = {
   cover(){ ui.reveal = false; ui.secret = false; ui.modal = []; if (ui.draft && ui.draft.step !== 'input') ui.draft = null; clearInterval(spin); clearTimeout(spinEnd); render(); scrollTo(0, 0); },
   secret(){ ui.secret = !ui.secret; render(); },
   sub(a){ ui.sub = a; render(); },
+  begin(a){ const first = !S.seen, was = isGm(); ui.modal = []; S.seen = true; save(); if (a === 'read') return A.manual(0); if (a === 'player') { go('common'); return open('asplayer'); } go('gm'); /* 2回目からは、いつもの関所（鍵があれば番号）を通す */ ui.gmOpen = first || was; ui.sub = 'scene'; render(); },
+  manual(a){ ui.modal = []; ui.manual = +a; if (!S.seen) { S.seen = true; save(); } render(); scrollTo(0, 0); },
+  manualoff(){ ui.manual = null; render(); scrollTo(0, 0); },
+  stepnext(){ commit(() => { if (S.step < SCRIPT[S.scene].steps.length - 1) S.step++; else if (S.scene < 6) { S.scene++; S.step = 0; addLog('info', `場面：${SCENES[S.scene].n}`); } }); toNext(); },
+  stepback(){ commit(() => { if (S.step) S.step--; else if (S.scene) { S.scene--; S.step = SCRIPT[S.scene].steps.length - 1; } }); toNext(); },
+  scriptoff(){ commit(() => { S.script = false; }); toast('台本を閉じました。「はじめての台本を使う」で戻せます。'); },
+  scripton(){ commit(() => { S.script = true; S.step = 0; S.mission = {t:MISSIONS[0][0], d:MISSIONS[0][1]}; }); toNext(); },
+  pubsay(){ commit(() => setNotice(SCRIPT[S.scene].steps[S.step].pub)); toast('共通画面に出しました。'); },
+  give(a){ const [n, b] = SCRIPT[S.scene].steps[S.step].give, c = char(a); if (c.equip.some(e => e.n === n)) return toast(`${c.name}は、もう持っています。`); commit(() => { S.chars.forEach(x => { x.equip = x.equip.filter(e => e.n !== n); }); char(a).equip.push({id:uid(), n, b, broken:false, weapon:false, min:2, st:3, max:5}); }); toast(`${c.name}に「${n}」を渡しました。`); },
+  timerset(a, b){ ui.tlabel = b; A.timer(a); toast('共通画面で数え始めました。'); },
+  hintoff(){ S.hint = false; save(); render(); },
+  tosecret(){ $('#mysec').scrollIntoView({block:'center'}); $('#mysec .btn').focus({preventScroll:true}); },
   goto(a, b){ ui.modal = []; ui.sub = a; render(); if (b) $('#pc-' + b)?.scrollIntoView({block:'start'}); },
   undo(){ if (!undo.length) return toast('戻せる操作がありません。'); const t = S.tab, p = S.pin; S = normState(JSON.parse(undo.pop())); S.tab = t; S.pin = p; ui.modal = []; ui.draft = null; save(); render(); toast('ひとつ前に戻しました。'); },
   /* 案内 */
-  close(){ const m = ui.modal.pop(); if (m && m.k === 'tutorial' && !S.seen) { S.seen = true; save(); } render(); },
+  close(){ const m = ui.modal.pop(); if (m && m.k === 'start' && !S.seen) { S.seen = true; save(); } render(); },
   yes(){ const m = ui.modal.pop(); m.fn(); render(); },
   tutorial(){ open('tutorial', {i:0}); }, tut(a){ ui.modal[ui.modal.length - 1].i = +a; render(); },
   gloss(a){ if (ui.modal.at(-1)?.k === 'gloss') ui.modal.pop(); open('gloss', {key:a}); }, glosslist(){ if (ui.modal.at(-1)?.k === 'gloss') ui.modal.pop(); if (ui.modal.at(-1)?.k === 'glosslist') return render(); open('glosslist'); },
   help(a){ if (ui.modal.at(-1)?.k === 'help') ui.modal.pop(); ui.said = ''; open('help', {key:a}); },
   say(a){ let t; do t = pick(LINES[a]); while (t === ui.said); ui.said = t; render(); },
   /* 進行 */
-  scene(a){ commit(() => { S.scene = clamp(+a, 0, 6); if (!PHONE) addLog('info', `場面：${SCENES[S.scene].n}`); }); },
+  scene(a){ commit(() => { S.scene = clamp(+a, 0, 6); S.step = 0; if (!PHONE) addLog('info', `場面：${SCENES[S.scene].n}`); }); },
   notice(){ commit(() => { const ok = NOTICES.map((_, i) => i).filter(i => !S.recent.includes(i)); const i = pick(ok); S.recent = [...S.recent, i].slice(-12); setNotice(NOTICES[i]); }); toast('共通画面に通達を出しました。'); },
   ownnotice(){ const t = (ui.own || '').trim(); if (!t) return toast('先に文を書いてください。'); ui.own = ''; commit(() => setNotice(t)); toast('共通画面に出しました。'); },
   noticeoff(){ commit(() => { S.notice = null; }); },
-  mission(){ commit(() => { let m; do m = pick(MISSIONS); while (m[0] === S.mission.t); S.mission = {t:m[0], d:m[1]}; }); },
+  mission(){ commit(() => { let m; do m = pick(MISSIONS); while (m[0] === S.mission.t); S.mission = {t:m[0], d:m[1]}; S.script = false; }); toast('任務を変えたので、台本を閉じました。台本は最初の任務専用です。'); },
   timer(a){ commit(() => { const ms = a * 60000; S.timer = {label:ui.tlabel.trim(), total:ms, left:ms, end:Date.now() + ms}; }); },
   tpause(){ commit(() => { const t = S.timer, l = timerLeft(t); if (t.end) { t.left = l; t.end = null; } else t.end = Date.now() + t.left; }); },
   tadd(){ commit(() => { const t = S.timer, l = timerLeft(t) + 60000; t.left = l; if (t.end || l === 60000) t.end = Date.now() + l; }); },
@@ -1093,7 +1233,7 @@ const A = {
   extraclone(a){ commit(() => { const c = char(a); c.left = 1; c.cloneNo++; c.wound = 0; c.tp = 0; addLog('info', `特例により ${code(c)} が到着しました。`); }); },
   openpc(a){ go('player'); ui.pid = a; render(); },
   phone(a){ open('phone', {id:a, code:phoneCode(a)}); },
-  async copy(){ const t = $('#codebox'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (_) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} } toast(ok ? 'コピーしました。本人にだけ送ってください。' : 'コピーできませんでした。文字を長押しして選んでください。'); },
+  async copy(a){ const t = $('#codebox'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (_) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} } toast(ok ? (a === 'guide' ? 'コピーしました。みんなに送って大丈夫です。' : 'コピーしました。本人にだけ送ってください。') : 'コピーできませんでした。文字を長押しして選んでください。'); },
   code(){ ui.code = ''; open('code'); },
   readcode(){ let x; try { x = readCode(ui.code || ''); } catch (_) { ui.modal.at(-1).err = '読み取れませんでした。最初から最後まで貼れているか確かめてください。'; return render(); }
     ui.code = ''; try { localStorage.setItem(PKEY, JSON.stringify(x)); } catch (_) {} PHONE = true; S = x; undo.length = 0; ui.modal = []; ui.draft = null; ui.secret = false; history.replaceState(null, '', location.pathname + location.search + '#phone'); save(); render(); scrollTo(0, 0); },
@@ -1124,9 +1264,10 @@ const A = {
   popup(){ const w = window.open(location.href.split('#')[0] + '#common', 'paranoia-common', 'width=1100,height=800'); if (!w) toast('新しいウィンドウが止められました。ブラウザの設定で許可してください。'); },
   export(){ const u = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], {type:'application/json'})), l = document.createElement('a'), d = new Date(); l.href = u; l.download = `paranoia-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); toast('書き出しました。中に全員の秘密が入っています。'); },
   import(){ $('#file').click(); },
-  newsession(){ ask('次のセッションを準備しますか？', 'キャラクターと秘密はそのままで、点数・傷・クローン・記録・進行を最初に戻します。', '準備する', () => commit(() => { S.chars.forEach(c => Object.assign(c, {cloneNo:1, left:6, tp:0, cp:0, pv:S.house.pvStart, wound:0})); Object.assign(S, {scene:0, checks:{}, notice:null, timer:null, log:[], reports:[], table:null}); ui.draft = null; })); },
+  newsession(){ ask('次のセッションを準備しますか？', 'キャラクターと秘密はそのままで、点数・傷・クローン・記録・進行を最初に戻します。', '準備する', () => commit(() => { S.chars.forEach(c => Object.assign(c, {cloneNo:1, left:6, tp:0, cp:0, pv:S.house.pvStart, wound:0})); Object.assign(S, {scene:0, step:0, hint:true, checks:{}, notice:null, timer:null, log:[], reports:[], table:null}); ui.draft = null; })); },
   reset(){ ask('最初の状態に戻しますか？', '今のキャラクターと記録をすべて消し、見本の4人に戻します。残したいときは先に書き出してください。', 'すべて消して戻す', () => { mark(); const t = freshState(); t.seen = true; S = t; ui.draft = null; ui.pid = null; save(); }, true); }
 };
+function toNext(){ const n = $('.next'); if (n) { n.scrollIntoView({block:'start'}); $('.next .nt').tabIndex = -1; $('.next .nt').focus({preventScroll:true}); } }
 /* 選択欄とチェック欄 */
 const C = {
   move(e){ const d = ui.draft, m = MOVES.find(x => x.id === e.value); if (!m) { d.move = ''; d.why = ''; return render(); } applyMove(d, m, `「${m.n}」なら、${m.s === 'access' ? 'アクセス' : m.s === 'power' ? 'パワー' : `${SKILLS[m.s].n}（専門「${m.p}」）`}が合います。`); render(); },
@@ -1182,7 +1323,7 @@ setInterval(tick, 250);
   const h = location.hash; let err = '';
   if (h.startsWith('#p=')) { try { const x = readCode(h); S = x; PHONE = true; localStorage.setItem(PKEY, JSON.stringify(x)); } catch (_) { if (!PHONE) err = 'リンクを読み取れませんでした。GMにもう一度送ってもらってください。'; } history.replaceState(null, '', location.pathname + location.search + (PHONE ? '#phone' : '')); }
   else if (h === '#phone') { const x = load(PKEY); if (x && x.phoneId) { S = x; PHONE = true; } }
-  if (!PHONE) { S = load(KEY) || freshState(); if (!S.seen && !COMMON_ONLY) { ui.gmOpen = S.tab === 'gm'; ui.modal = [{k:'tutorial', i:0}]; } }
+  if (!PHONE) { S = load(KEY) || freshState(); if (GUIDE_ONLY) ui.manual = 0; else if (!S.seen && !COMMON_ONLY) { ui.gmOpen = S.tab === 'gm'; ui.modal = [{k:'start'}]; } }
   save(); render(); if (err) toast(err);
 })();
 </script>
